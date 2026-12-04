@@ -28,6 +28,7 @@ packages=(
   firefox
   fprintd
   fzf
+  # fuzzel
   gimp
   glmark2
   gnome-disk-utility
