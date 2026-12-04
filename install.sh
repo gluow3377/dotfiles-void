@@ -43,6 +43,7 @@ packages=(
   libgcc-32bit
   libglvnd-32bit
   libpulseaudio-32bit
+  libreoffice-calc
   libreoffice-fonts
   libreoffice-gnome
   libreoffice-i18n-ru
