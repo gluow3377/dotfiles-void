@@ -57,7 +57,7 @@ behavior_order = [ "kitty-script", "lock", "screen-off", "lock-and-suspend" ]
     action = "command"
     command = "kitty --start-as=fullscreen sh -lc '/home/gluow/lavat.sh'"
     enabled = true
-    timeout = 60.0
+    timeout = 300.0
 
     [idle.behavior.lock]
     action = "lock"
