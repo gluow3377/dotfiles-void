@@ -50,6 +50,30 @@ pinned = [
 ]
 show_dots = true
 
+[idle]
+behavior_order = [ "kitty-script", "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.kitty-script]
+    action = "command"
+    command = "kitty --start-as=fullscreen sh -lc '/home/gluow/lavat.sh'"
+    enabled = true
+    timeout = 60.0
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = false
+    timeout = 660.0
+
 [location]
 auto_locate = true
 
@@ -156,10 +180,13 @@ builtin = "Gruvbox"
 directory = "/home/gluow/Изображения"
 
     [wallpaper.default]
-    path = "/home/gluow/Изображения/Cat_at_Play.png"
+    path = "/home/gluow/Изображения/yuki-nagato-starry-sky-1920x1080.jpg"
 
     [wallpaper.last]
-    path = "/home/gluow/Изображения/Cat_at_Play.png"
+    path = "/home/gluow/Изображения/yuki-nagato-starry-sky-1920x1080.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/gluow/Изображения/yuki-nagato-starry-sky-1920x1080.jpg"
 
 [widget.battery]
 hide_when_plugged = true
