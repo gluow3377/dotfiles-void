@@ -1,0 +1,11 @@
+[user]
+	name = gluow3377
+	email = 344402541+gluow3377@users.noreply.github.com
+	signingKey = ~/.ssh/id_ed25519.pub
+[init]
+	defaultBranch = main
+	defaultObjectFormat = sha256
+[gpg]
+	format = ssh
+[commit]
+	gpgSign = true

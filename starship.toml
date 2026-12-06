@@ -1,0 +1,67 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+
+format = """
+$os\
+$directory\
+$git_branch\
+$git_status\
+[](fg:#45475A)\
+$fill\
+[](fg:#45475A)\
+$cmd_duration\
+$time\
+$line_break\
+$character"""
+
+[os]
+disabled = false
+format = '[](fg:#478061)[ $symbol ](fg:#CDD6F4 bg:#478061)[](fg:#478061 bg:#45475A)'
+
+[os.symbols]
+Void = ''
+
+[directory]
+format = '[  $path ](fg:#CDD6F4 bg:#45475A)[$read_only](fg:red bg:#45475A)'
+home_symbol = '~'
+read_only = '󰌾 '
+truncation_length = 4
+truncate_to_repo = true
+
+[git_branch]
+symbol = ''
+format = '[$symbol $branch ](fg:#CBA6F7 bg:#45475A)'
+
+[git_status]
+format = '$ahead_behind$stashed$staged$modified$untracked$renamed$deleted$typechanged$conflicted'
+ahead = '[⇡$count ](bold cyan bg:#45475A)'
+behind = '[⇣$count ](bold cyan bg:#45475A)'
+diverged = '[⇡$ahead_count⇣$behind_count ](bold cyan bg:#45475A)'
+stashed = '[≡$count ](bold yellow bg:#45475A)'
+staged = '[+$count ](bold green bg:#45475A)'
+modified = '[●$count ](bold yellow bg:#45475A)'
+untracked = '[?$count ](bold white bg:#45475A)'
+renamed = '[»$count ](bold blue bg:#45475A)'
+deleted = '[✘$count ](bold red bg:#45475A)'
+typechanged = '[~$count ](bold magenta bg:#45475A)'
+conflicted = '[⚡$count ](bold red bg:#45475A)'
+
+[fill]
+symbol = ' '
+
+[cmd_duration]
+min_time = 2000
+show_milliseconds = false
+show_notifications = false
+format = '[  $duration ](fg:#FAB387 bg:#45475A)'
+
+[time]
+disabled = false
+format = '[ $time ](fg:#CDD6F4 bg:#45475A)[](fg:#45475A)'
+time_format = '%H:%M:%S'
+
+[character]
+success_symbol = '[❯](green)'
+error_symbol = '[❯](red)'
+vimcmd_symbol = '[❮](blue)'
