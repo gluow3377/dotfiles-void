@@ -39,6 +39,8 @@ packages=(
   jq
   keepassxc
   kitty
+  kwalletmanager
+  kwallet-pam
   lazygit
   libdrm-32bit
   libgcc-32bit
@@ -193,6 +195,8 @@ EOF
 
 doas sed -i 's/^#\?CGROUP_MODE=.*/CGROUP_MODE=unified/' /etc/rc.conf
 doas sed -i '/auth       requisite    pam_nologin.so/a auth       sufficient   pam_fprintd.so' /etc/pam.d/greetd
+doas sed -i '/auth       include      system-local-login/a auth       optional     pam_kwallet5.so force_run' /etc/pam.d/greetd
+doas sed -i '/session    include      system-local-login/a session    optional     pam_kwallet5.so force_run' /etc/pam.d/greetd
 
 doas usermod -aG libvirt,bluetooth,wireshark,_incus-admin gluow
 doas ln -s /etc/sv/{libvirtd,virtlockd,virtlogd,bluetoothd,power-profiles-daemon,incus,greetd} /var/service/

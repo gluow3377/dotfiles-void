@@ -1,3 +1,4 @@
 spawn-at-startup "noctalia"
+spawn-at-startup "sh" "-c" "[ -x /usr/libexec/pam_kwallet_init ] && /usr/libexec/pam_kwallet_init; sleep 2; pgrep -x ksecretd >/dev/null || exec ksecretd"
 spawn-at-startup "pipewire"
 spawn-at-startup "sh" "-c" "sleep 3; exec /usr/bin/throne -tray -appdata"
