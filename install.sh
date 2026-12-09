@@ -71,6 +71,7 @@ packages=(
   ntfs-3g
   nvme-cli
   nvtop
+  okular
   openbsd-netcat
   openjdk25
   papirus-icon-theme
@@ -151,7 +152,7 @@ echo XBPS_ALLOW_RESTRICTED=yes >etc/conf
 
 echo 'repository=https://github.com/gluow3377/void-repo-releases/releases/download/current' | doas tee /etc/xbps.d/20-gluow3377.conf
 doas xbps-install -S
-doas xbps-install -Suy font-jetbrains-mono-nerd noctalia lavat throne adw-gtk3 noctalia-greeter pokemon-colorscripts
+doas xbps-install -Suy font-jetbrains-mono-nerd noctalia lavat throne adw-gtk3 noctalia-greeter pokemon-colorscripts opencode
 
 git clone https://github.com/gluow3377/void-repo-releases.git /home/gluow/void-repo-releases
 cp -r /home/gluow/void-repo-releases/srcpkgs/* srcpkgs/
@@ -160,10 +161,12 @@ rm -rf /home/gluow/void-repo-releases
 ./xbps-src pkg font-times-new-roman
 ./xbps-src pkg PrismLauncher-offline
 ./xbps-src pkg obsidian
+./xbps-src pkg max-messenger
 
 doas xbps-install -Suy --repository hostdir/binpkgs/nonfree font-times-new-roman
 doas xbps-install -Suy --repository hostdir/binpkgs PrismLauncher-offline
 doas xbps-install -Syu --repository hostdir/binpkgs/nonfree obsidian
+doas xbps-install -Syu --repository hostdir/binpkgs/nonfree max-messenger
 
 fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher'
 fish -c 'fisher install IlanCosman/tide@v6'
@@ -204,8 +207,6 @@ doas ln -s /etc/sv/{libvirtd,virtlockd,virtlogd,bluetoothd,power-profiles-daemon
 fprintd-enroll -f right-index-finger "$USER"
 
 doas bash noctalia/setup-fan-permissions.sh gluow
-
-curl -fsSL https://opencode.ai/v2/install | bash
 
 doas xbps-reconfigure -fa
 
