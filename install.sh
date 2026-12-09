@@ -194,7 +194,7 @@ request_timeout = 60
 EOF
 
 doas sed -i 's/^#\?CGROUP_MODE=.*/CGROUP_MODE=unified/' /etc/rc.conf
-doas sed -i '/auth       requisite    pam_nologin.so/a auth       sufficient   pam_fprintd.so' /etc/pam.d/greetd
+doas sed -i '/auth       requisite    pam_nologin.so/a auth       [success=1 default=ignore] pam_unix.so nodelay\nauth       sufficient   pam_fprintd.so max-tries=1 timeout=30' /etc/pam.d/greetd
 doas sed -i '/auth       include      system-local-login/a auth       optional     pam_kwallet5.so force_run' /etc/pam.d/greetd
 doas sed -i '/session    include      system-local-login/a session    optional     pam_kwallet5.so force_run' /etc/pam.d/greetd
 
