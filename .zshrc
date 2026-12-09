@@ -1,8 +1,6 @@
 export EDITOR="nvim"
 export VISUAL="nvim"
 
-path=("$HOME/.opencode/bin" $path)
-
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=100000
 SAVEHIST=100000

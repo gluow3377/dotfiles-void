@@ -14,5 +14,3 @@ if status is-interactive
 
     # pokemon-colorscripts -r --no-title
 end
-
-fish_add_path $HOME.opencode/bin
