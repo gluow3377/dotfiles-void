@@ -97,7 +97,6 @@ packages=(
   telegram-desktop
   thunderbird-i18n-ru
   udiskie
-  unrar
   uv
   virt-manager
   vlc
@@ -162,11 +161,13 @@ rm -rf /home/gluow/void-repo-releases
 ./xbps-src pkg PrismLauncher-offline
 ./xbps-src pkg obsidian
 ./xbps-src pkg max-messenger
+./xbps-src pkg rar
 
 doas xbps-install -Suy --repository hostdir/binpkgs/nonfree font-times-new-roman
 doas xbps-install -Suy --repository hostdir/binpkgs PrismLauncher-offline
 doas xbps-install -Syu --repository hostdir/binpkgs/nonfree obsidian
 doas xbps-install -Syu --repository hostdir/binpkgs/nonfree max-messenger
+doas xbps-install -Syu --repository hostdir/binpkgs/nonfree rar
 
 fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher'
 fish -c 'fisher install IlanCosman/tide@v6'
