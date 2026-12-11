@@ -149,13 +149,13 @@ cd /home/gluow/void-packages
 ./xbps-src binary-bootstrap
 echo XBPS_ALLOW_RESTRICTED=yes >etc/conf
 
-echo 'repository=https://github.com/gluow3377/void-repo-releases/releases/download/current' | doas tee /etc/xbps.d/20-gluow3377.conf
+echo 'repository=https://github.com/gluow3377/void-repo/releases/download/current' | doas tee /etc/xbps.d/20-gluow3377.conf
 doas xbps-install -S
 doas xbps-install -Suy font-jetbrains-mono-nerd noctalia lavat throne adw-gtk3 noctalia-greeter pokemon-colorscripts opencode
 
-git clone https://github.com/gluow3377/void-repo-releases.git /home/gluow/void-repo-releases
-cp -r /home/gluow/void-repo-releases/srcpkgs/* srcpkgs/
-rm -rf /home/gluow/void-repo-releases
+git clone https://github.com/gluow3377/void-repo.git /home/gluow/void-repo
+cp -r /home/gluow/void-repo/srcpkgs/* srcpkgs/
+rm -rf /home/gluow/void-repo
 
 ./xbps-src pkg font-times-new-roman
 ./xbps-src pkg PrismLauncher-offline
