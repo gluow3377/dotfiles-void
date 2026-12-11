@@ -43,7 +43,7 @@ pinned = [
     "firefox",
     "md.obsidian.Obsidian",
     "org.kde.dolphin",
-    "nvim",
+    "org.neovim.nvim",
     "org.keepassxc.KeePassXC",
     "org.telegram.desktop",
     "Throne"
@@ -167,7 +167,7 @@ screen_time_enabled = true
         "firefox",
         "md.obsidian.Obsidian",
         "org.kde.dolphin",
-        "nvim",
+        "org.neovim.nvim",
         "org.keepassxc.KeePassXC",
         "org.telegram.desktop",
         "Throne"
